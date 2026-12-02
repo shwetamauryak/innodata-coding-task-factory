@@ -1,0 +1,6 @@
+[
+  "tests/test_feature_help_json_schema.py::test_help_json_flag_outputs_valid_json_tree_and_exits",
+  "tests/test_feature_help_json_schema.py::test_to_help_dict_filters_hidden_unless_requested",
+  "tests/test_feature_help_json_schema.py::test_to_help_dict_normalizes_enum_callable_and_unset_defaults",
+  "tests/test_feature_help_json_schema.py::test_help_json_disabled_by_default"
+]

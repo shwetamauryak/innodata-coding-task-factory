@@ -1,0 +1,39 @@
+=== REGRESSION (77 passed, 0 failed) ===
+........................................................................ [ 93%]
+.....                                                                    [100%]
+77 passed in 1.01s
+
+=== FEATURE (0 passed, 4 failed) ===
+FFFF                                                                     [100%]
+================================== FAILURES ===================================
+____________ test_parse_dotenv_handles_comments_quotes_and_exports ____________
+tests\test_feature_dotenv_context.py:18: in test_parse_dotenv_handles_comments_quotes_and_exports
+    parsed = click.parse_dotenv(content)
+             ^^^^^^^^^^^^^^^^^^
+src\click\__init__.py:144: in __getattr__
+    raise AttributeError(name)
+E   AttributeError: parse_dotenv
+__ test_context_env_file_does_not_mutate_os_environ_and_respects_precedence ___
+tests\test_feature_dotenv_context.py:49: in test_context_env_file_does_not_mutate_os_environ_and_respects_precedence
+    assert res.exit_code == 0
+E   assert 1 == 0
+E    +  where 1 = <Result TypeError("Context.__init__() got an unexpected keyword argument 'env_file'")>.exit_code
+___________ test_env_file_beats_default_map_and_subcommands_inherit ___________
+tests\test_feature_dotenv_context.py:77: in test_env_file_beats_default_map_and_subcommands_inherit
+    assert res.exit_code == 0
+E   assert 1 == 0
+E    +  where 1 = <Result TypeError("Context.__init__() got an unexpected keyword argument 'env_file'")>.exit_code
+_____________ test_env_file_strict_raises_file_error_when_missing _____________
+tests\test_feature_dotenv_context.py:83: in test_env_file_strict_raises_file_error_when_missing
+    assert click.load_dotenv(missing, strict=False) == {}
+           ^^^^^^^^^^^^^^^^^
+src\click\__init__.py:144: in __getattr__
+    raise AttributeError(name)
+E   AttributeError: load_dotenv
+=========================== short test summary info ===========================
+FAILED tests/test_feature_dotenv_context.py::test_parse_dotenv_handles_comments_quotes_and_exports
+FAILED tests/test_feature_dotenv_context.py::test_context_env_file_does_not_mutate_os_environ_and_respects_precedence
+FAILED tests/test_feature_dotenv_context.py::test_env_file_beats_default_map_and_subcommands_inherit
+FAILED tests/test_feature_dotenv_context.py::test_env_file_strict_raises_file_error_when_missing
+4 failed in 0.58s
+

@@ -1,0 +1,30 @@
+schema_version = "1.4"
+
+[metadata]
+title = "First-Class Subcommand Aliases & Collision Guard"
+author_name = "Innodata Coding Task Factory"
+difficulty = "medium"
+category = "feature-development"
+tags = ["python", "click", "group", "aliases", "routing"]
+repo = "pallets/click"
+repo_url = "https://github.com/pallets/click"
+base_commit = "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1"
+tag = "8.5.1"
+language = "Python"
+test_runner = "pytest"
+license = "BSD-3-Clause"
+subsystem = "group-routing-and-help"
+variation_axis = "Subcommand dispatch, alias collision guards, and help formatting"
+
+[verifier]
+timeout_sec = 300.0
+environment_mode = "separate"
+
+[agent]
+timeout_sec = 600.0
+
+[environment]
+build_timeout_sec = 600.0
+cpus = 2
+memory = "4G"
+storage = "10G"

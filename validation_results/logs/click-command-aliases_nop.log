@@ -1,0 +1,77 @@
+=== REGRESSION (166 passed, 0 failed) ===
+...............x........................................................ [ 43%]
+........................................................................ [ 86%]
+......................                                                   [100%]
+165 passed, 1 xfailed in 2.20s
+
+=== FEATURE (0 passed, 6 failed) ===
+FFFFFF                                                                   [100%]
+================================== FAILURES ===================================
+_____________ test_command_alias_invocation_and_canonical_context _____________
+tests\test_feature_command_aliases.py:13: in test_command_alias_invocation_and_canonical_context
+    @cli.command(aliases=["rm", "del"])
+     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\click\core.py:1853: in decorator
+    cmd: Command = command(*args, **kwargs)(f)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\click\decorators.py:248: in decorator
+    cmd = cls(name=cmd_name, callback=f, params=params, **attrs)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   TypeError: Command.__init__() got an unexpected keyword argument 'aliases'
+_____ test_add_command_accepts_explicit_aliases_and_preserves_default_map _____
+tests\test_feature_command_aliases.py:41: in test_add_command_accepts_explicit_aliases_and_preserves_default_map
+    cli.add_command(deploy, aliases=["ship", "push"])
+E   TypeError: Group.add_command() got an unexpected keyword argument 'aliases'
+___________________ test_alias_collision_raises_value_error ___________________
+tests\test_feature_command_aliases.py:52: in test_alias_collision_raises_value_error
+    @cli.command(aliases=["ls"])
+     ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\click\core.py:1853: in decorator
+    cmd: Command = command(*args, **kwargs)(f)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\click\decorators.py:248: in decorator
+    cmd = cls(name=cmd_name, callback=f, params=params, **attrs)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   TypeError: Command.__init__() got an unexpected keyword argument 'aliases'
+_____ test_help_formatting_shows_aliases_without_duplicate_list_commands ______
+tests\test_feature_command_aliases.py:74: in test_help_formatting_shows_aliases_without_duplicate_list_commands
+    @cli.command(aliases=["st", "info"])
+     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\click\core.py:1853: in decorator
+    cmd: Command = command(*args, **kwargs)(f)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\click\decorators.py:248: in decorator
+    cmd = cls(name=cmd_name, callback=f, params=params, **attrs)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   TypeError: Command.__init__() got an unexpected keyword argument 'aliases'
+________________ test_token_normalize_func_works_with_aliases _________________
+tests\test_feature_command_aliases.py:92: in test_token_normalize_func_works_with_aliases
+    @cli.command(aliases=["co"])
+     ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\click\core.py:1853: in decorator
+    cmd: Command = command(*args, **kwargs)(f)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\click\decorators.py:248: in decorator
+    cmd = cls(name=cmd_name, callback=f, params=params, **attrs)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   TypeError: Command.__init__() got an unexpected keyword argument 'aliases'
+_____________________ test_chained_group_supports_aliases _____________________
+tests\test_feature_command_aliases.py:106: in test_chained_group_supports_aliases
+    @cli.command(aliases=["b"])
+     ^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\click\core.py:1853: in decorator
+    cmd: Command = command(*args, **kwargs)(f)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\click\decorators.py:248: in decorator
+    cmd = cls(name=cmd_name, callback=f, params=params, **attrs)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   TypeError: Command.__init__() got an unexpected keyword argument 'aliases'
+=========================== short test summary info ===========================
+FAILED tests/test_feature_command_aliases.py::test_command_alias_invocation_and_canonical_context
+FAILED tests/test_feature_command_aliases.py::test_add_command_accepts_explicit_aliases_and_preserves_default_map
+FAILED tests/test_feature_command_aliases.py::test_alias_collision_raises_value_error
+FAILED tests/test_feature_command_aliases.py::test_help_formatting_shows_aliases_without_duplicate_list_commands
+FAILED tests/test_feature_command_aliases.py::test_token_normalize_func_works_with_aliases
+FAILED tests/test_feature_command_aliases.py::test_chained_group_supports_aliases
+6 failed in 1.24s
+

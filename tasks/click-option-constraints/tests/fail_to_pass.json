@@ -1,0 +1,9 @@
+[
+  "tests/test_feature_option_constraints.py::test_conflicts_with_rejects_simultaneous_cli_options",
+  "tests/test_feature_option_constraints.py::test_conflicts_with_ignores_default_values",
+  "tests/test_feature_option_constraints.py::test_conflicts_with_detects_envvar_source",
+  "tests/test_feature_option_constraints.py::test_requires_enforces_companion_option_and_ignores_default_map",
+  "tests/test_feature_option_constraints.py::test_requires_satisfied_by_envvar",
+  "tests/test_feature_option_constraints.py::test_invalid_option_constraint_definitions_raise_value_error",
+  "tests/test_feature_option_constraints.py::test_help_output_displays_conflicts_and_requires"
+]

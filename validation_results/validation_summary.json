@@ -1,0 +1,197 @@
+{
+  "repository": "pallets/click",
+  "tag": "8.5.1",
+  "base_commit": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
+  "synthesis": {
+    "mode": "deterministic-ast",
+    "model": "local-ast-grounded",
+    "base_commit": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1"
+  },
+  "variation_summary": {
+    "task_count": 5,
+    "unique_subsystems": 5,
+    "unique_variation_axes": 5,
+    "subsystems": [
+      "option-constraint-engine",
+      "group-routing-and-help",
+      "security-and-redaction",
+      "cli-introspection-and-serialization",
+      "environment-and-config-resolution"
+    ],
+    "variation_axes": [
+      "Cross-parameter CLI/envvar validation via ParameterSource",
+      "Subcommand dispatch, alias collision guards, and help formatting",
+      "PII/secret masking across Context snapshots, BadParameter errors, and help defaults",
+      "Recursive JSON schema export, sentinel/callable normalization, and eager CLI flag",
+      "Non-mutating dotenv parser, Context inheritance, and 5-tier parameter precedence"
+    ]
+  },
+  "all_passed": true,
+  "tasks": [
+    {
+      "task_id": "click-option-constraints",
+      "base_commit": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
+      "lint_passed": true,
+      "lint_findings": [],
+      "nop_reward": 0.0,
+      "nop_regression_passed": 838,
+      "nop_regression_failed": 0,
+      "nop_feature_passed": 0,
+      "nop_feature_failed": 7,
+      "oracle_reward": 1.0,
+      "oracle_regression_passed": 838,
+      "oracle_regression_failed": 0,
+      "oracle_feature_passed": 7,
+      "oracle_feature_failed": 0,
+      "mutation_results": [
+        {
+          "mutation_id": "mut_treat_default_as_active",
+          "description": "Treats DEFAULT source as active, causing false-positive mutual exclusion.",
+          "feature_passed": 4,
+          "feature_failed": 3,
+          "killed": true
+        },
+        {
+          "mutation_id": "mut_skip_requires_validation",
+          "description": "Omits the requires constraint loop in _validate_option_constraints.",
+          "feature_passed": 6,
+          "feature_failed": 1,
+          "killed": true
+        }
+      ],
+      "duration_sec": 113.12
+    },
+    {
+      "task_id": "click-command-aliases",
+      "base_commit": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
+      "lint_passed": true,
+      "lint_findings": [],
+      "nop_reward": 0.0,
+      "nop_regression_passed": 166,
+      "nop_regression_failed": 0,
+      "nop_feature_passed": 0,
+      "nop_feature_failed": 6,
+      "oracle_reward": 1.0,
+      "oracle_regression_passed": 166,
+      "oracle_regression_failed": 0,
+      "oracle_feature_passed": 6,
+      "oracle_feature_failed": 0,
+      "mutation_results": [
+        {
+          "mutation_id": "mut_skip_alias_collision",
+          "description": "Skips alias collision validation in Group.add_command.",
+          "feature_passed": 5,
+          "feature_failed": 1,
+          "killed": true
+        },
+        {
+          "mutation_id": "mut_omit_aliases_from_help",
+          "description": "Omits registered aliases from Group.format_commands help output.",
+          "feature_passed": 5,
+          "feature_failed": 1,
+          "killed": true
+        }
+      ],
+      "duration_sec": 74.52
+    },
+    {
+      "task_id": "click-secret-redaction",
+      "base_commit": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
+      "lint_passed": true,
+      "lint_findings": [],
+      "nop_reward": 0.0,
+      "nop_regression_passed": 822,
+      "nop_regression_failed": 0,
+      "nop_feature_passed": 0,
+      "nop_feature_failed": 5,
+      "oracle_reward": 1.0,
+      "oracle_regression_passed": 822,
+      "oracle_regression_failed": 0,
+      "oracle_feature_passed": 5,
+      "oracle_feature_failed": 0,
+      "mutation_results": [
+        {
+          "mutation_id": "mut_disable_error_redaction",
+          "description": "Skips redacting secret values inside BadParameter exceptions.",
+          "feature_passed": 3,
+          "feature_failed": 2,
+          "killed": true
+        },
+        {
+          "mutation_id": "mut_leak_help_default",
+          "description": "Prints plaintext default value even when secret=True.",
+          "feature_passed": 4,
+          "feature_failed": 1,
+          "killed": true
+        }
+      ],
+      "duration_sec": 100.84
+    },
+    {
+      "task_id": "click-help-json-schema",
+      "base_commit": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
+      "lint_passed": true,
+      "lint_findings": [],
+      "nop_reward": 0.0,
+      "nop_regression_passed": 818,
+      "nop_regression_failed": 0,
+      "nop_feature_passed": 0,
+      "nop_feature_failed": 4,
+      "oracle_reward": 1.0,
+      "oracle_regression_passed": 818,
+      "oracle_regression_failed": 0,
+      "oracle_feature_passed": 4,
+      "oracle_feature_failed": 0,
+      "mutation_results": [
+        {
+          "mutation_id": "mut_leak_hidden_subcommands",
+          "description": "Includes hidden subcommands in Group.to_help_dict even when include_hidden=False.",
+          "feature_passed": 3,
+          "feature_failed": 1,
+          "killed": true
+        },
+        {
+          "mutation_id": "mut_raw_callable_default",
+          "description": "Passes raw callable/Enum defaults directly into to_help_dict, crashing json.dumps.",
+          "feature_passed": 2,
+          "feature_failed": 2,
+          "killed": true
+        }
+      ],
+      "duration_sec": 84.28
+    },
+    {
+      "task_id": "click-dotenv-context",
+      "base_commit": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
+      "lint_passed": true,
+      "lint_findings": [],
+      "nop_reward": 0.0,
+      "nop_regression_passed": 77,
+      "nop_regression_failed": 0,
+      "nop_feature_passed": 0,
+      "nop_feature_failed": 4,
+      "oracle_reward": 1.0,
+      "oracle_regression_passed": 77,
+      "oracle_regression_failed": 0,
+      "oracle_feature_passed": 4,
+      "oracle_feature_failed": 0,
+      "mutation_results": [
+        {
+          "mutation_id": "mut_dotenv_overrides_os_env",
+          "description": "Reads _env_file_vars before os.environ, inverting precedence.",
+          "feature_passed": 3,
+          "feature_failed": 1,
+          "killed": true
+        },
+        {
+          "mutation_id": "mut_ignore_strict_flag",
+          "description": "Ignores strict=True in load_dotenv when file is missing.",
+          "feature_passed": 3,
+          "feature_failed": 1,
+          "killed": true
+        }
+      ],
+      "duration_sec": 57.25
+    }
+  ]
+}

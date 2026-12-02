@@ -1,0 +1,103 @@
+=== REGRESSION (838 passed, 0 failed) ===
+........................................................................ [ 35%]
+........................................................................ [ 70%]
+.............................................................            [100%]
+205 passed in 3.68s
+
+........................................................................ [ 38%]
+........................................................................ [ 76%]
+.............................................                            [100%]
+189 passed in 2.51s
+
+........................................................................ [ 37%]
+........................................................................ [ 75%]
+..............................................                           [100%]
+190 passed in 1.88s
+
+........................................................................ [ 50%]
+......................................................................   [100%]
+142 passed in 1.51s
+
+........................................................................ [ 64%]
+........................................                                 [100%]
+112 passed in 1.23s
+
+=== FEATURE (0 passed, 7 failed) ===
+FFFFFFF                                                                  [100%]
+================================== FAILURES ===================================
+____________ test_conflicts_with_rejects_simultaneous_cli_options _____________
+tests\test_feature_option_constraints.py:7: in test_conflicts_with_rejects_simultaneous_cli_options
+    @click.option("--as-json", "fmt_json", is_flag=True, conflicts_with=["fmt_yaml"])
+     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\click\decorators.py:374: in decorator
+    _param_memo(f, cls(param_decls, **attrs))
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^
+src\click\core.py:3004: in __init__
+    super().__init__(
+E   TypeError: Parameter.__init__() got an unexpected keyword argument 'conflicts_with'
+_________________ test_conflicts_with_ignores_default_values __________________
+tests\test_feature_option_constraints.py:25: in test_conflicts_with_ignores_default_values
+    @click.option("--format", "fmt", default="text", conflicts_with=["raw"])
+     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\click\decorators.py:374: in decorator
+    _param_memo(f, cls(param_decls, **attrs))
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^
+src\click\core.py:3004: in __init__
+    super().__init__(
+E   TypeError: Parameter.__init__() got an unexpected keyword argument 'conflicts_with'
+__________________ test_conflicts_with_detects_envvar_source __________________
+tests\test_feature_option_constraints.py:37: in test_conflicts_with_detects_envvar_source
+    @click.option("--token", envvar="API_TOKEN", conflicts_with=["anonymous"])
+     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\click\decorators.py:374: in decorator
+    _param_memo(f, cls(param_decls, **attrs))
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^
+src\click\core.py:3004: in __init__
+    super().__init__(
+E   TypeError: Parameter.__init__() got an unexpected keyword argument 'conflicts_with'
+_______ test_requires_enforces_companion_option_and_ignores_default_map _______
+tests\test_feature_option_constraints.py:50: in test_requires_enforces_companion_option_and_ignores_default_map
+    @click.option("--ssl-cert", requires=["ssl_key"])
+     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\click\decorators.py:374: in decorator
+    _param_memo(f, cls(param_decls, **attrs))
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^
+src\click\core.py:3004: in __init__
+    super().__init__(
+E   TypeError: Parameter.__init__() got an unexpected keyword argument 'requires'
+______________________ test_requires_satisfied_by_envvar ______________________
+tests\test_feature_option_constraints.py:74: in test_requires_satisfied_by_envvar
+    @click.option("--ssl-cert", requires=["ssl_key"])
+     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\click\decorators.py:374: in decorator
+    _param_memo(f, cls(param_decls, **attrs))
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^
+src\click\core.py:3004: in __init__
+    super().__init__(
+E   TypeError: Parameter.__init__() got an unexpected keyword argument 'requires'
+________ test_invalid_option_constraint_definitions_raise_value_error _________
+tests\test_feature_option_constraints.py:87: in test_invalid_option_constraint_definitions_raise_value_error
+    click.Option(["--mode"], conflicts_with=["mode"])
+src\click\core.py:3004: in __init__
+    super().__init__(
+E   TypeError: Parameter.__init__() got an unexpected keyword argument 'conflicts_with'
+______________ test_help_output_displays_conflicts_and_requires _______________
+tests\test_feature_option_constraints.py:99: in test_help_output_displays_conflicts_and_requires
+    @click.option("--yaml", "use_yaml", is_flag=True, requires=["schema"], help="YAML output.")
+     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\click\decorators.py:374: in decorator
+    _param_memo(f, cls(param_decls, **attrs))
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^
+src\click\core.py:3004: in __init__
+    super().__init__(
+E   TypeError: Parameter.__init__() got an unexpected keyword argument 'requires'
+=========================== short test summary info ===========================
+FAILED tests/test_feature_option_constraints.py::test_conflicts_with_rejects_simultaneous_cli_options
+FAILED tests/test_feature_option_constraints.py::test_conflicts_with_ignores_default_values
+FAILED tests/test_feature_option_constraints.py::test_conflicts_with_detects_envvar_source
+FAILED tests/test_feature_option_constraints.py::test_requires_enforces_companion_option_and_ignores_default_map
+FAILED tests/test_feature_option_constraints.py::test_requires_satisfied_by_envvar
+FAILED tests/test_feature_option_constraints.py::test_invalid_option_constraint_definitions_raise_value_error
+FAILED tests/test_feature_option_constraints.py::test_help_output_displays_conflicts_and_requires
+7 failed in 1.44s
+

@@ -1,0 +1,6 @@
+[
+  "tests/test_feature_dotenv_context.py::test_parse_dotenv_handles_comments_quotes_and_exports",
+  "tests/test_feature_dotenv_context.py::test_context_env_file_does_not_mutate_os_environ_and_respects_precedence",
+  "tests/test_feature_dotenv_context.py::test_env_file_beats_default_map_and_subcommands_inherit",
+  "tests/test_feature_dotenv_context.py::test_env_file_strict_raises_file_error_when_missing"
+]

@@ -1,0 +1,7 @@
+[
+  "tests/test_feature_secret_redaction.py::test_get_redacted_params_masks_secrets_and_preserves_callback_values",
+  "tests/test_feature_secret_redaction.py::test_secret_type_conversion_error_redacts_input",
+  "tests/test_feature_secret_redaction.py::test_secret_choice_and_callback_errors_redact_secret_value",
+  "tests/test_feature_secret_redaction.py::test_secret_argument_is_redacted",
+  "tests/test_feature_secret_redaction.py::test_secret_option_masks_default_in_help"
+]

@@ -1,0 +1,8 @@
+[
+  "tests/test_feature_command_aliases.py::test_command_alias_invocation_and_canonical_context",
+  "tests/test_feature_command_aliases.py::test_add_command_accepts_explicit_aliases_and_preserves_default_map",
+  "tests/test_feature_command_aliases.py::test_alias_collision_raises_value_error",
+  "tests/test_feature_command_aliases.py::test_help_formatting_shows_aliases_without_duplicate_list_commands",
+  "tests/test_feature_command_aliases.py::test_token_normalize_func_works_with_aliases",
+  "tests/test_feature_command_aliases.py::test_chained_group_supports_aliases"
+]

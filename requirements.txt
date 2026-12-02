@@ -1,0 +1,5 @@
+pytest>=8.3.0
+harbor==0.25.*
+PyYAML>=6.0.0
+reportlab>=4.0.0
+requests>=2.31.0
