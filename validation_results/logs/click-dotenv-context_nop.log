@@ -1,7 +1,7 @@
 === REGRESSION (77 passed, 0 failed) ===
 ........................................................................ [ 93%]
 .....                                                                    [100%]
-77 passed in 1.01s
+77 passed in 1.09s
 
 === FEATURE (0 passed, 4 failed) ===
 FFFF                                                                     [100%]
@@ -35,5 +35,5 @@ FAILED tests/test_feature_dotenv_context.py::test_parse_dotenv_handles_comments_
 FAILED tests/test_feature_dotenv_context.py::test_context_env_file_does_not_mutate_os_environ_and_respects_precedence
 FAILED tests/test_feature_dotenv_context.py::test_env_file_beats_default_map_and_subcommands_inherit
 FAILED tests/test_feature_dotenv_context.py::test_env_file_strict_raises_file_error_when_missing
-4 failed in 0.58s
+4 failed in 0.70s
 

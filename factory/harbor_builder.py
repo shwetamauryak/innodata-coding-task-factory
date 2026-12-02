@@ -217,8 +217,7 @@ def build_harbor_task_package(
 ) -> Path:
     """Write a complete Harbor 0.25.x task package directory for `bp`."""
     task_dir = output_root / bp.task_id
-    if task_dir.exists():
-        shutil.rmtree(task_dir)
+    # Create/reuse directory in-place instead of rmtree to avoid Windows/OneDrive folder locks.
     task_dir.mkdir(parents=True, exist_ok=True)
 
     patch_diff = generate_git_patch(profile, bp.edits)

@@ -59,7 +59,7 @@
           "killed": true
         }
       ],
-      "duration_sec": 113.12
+      "duration_sec": 93.64
     },
     {
       "task_id": "click-command-aliases",
@@ -92,7 +92,7 @@
           "killed": true
         }
       ],
-      "duration_sec": 74.52
+      "duration_sec": 73.55
     },
     {
       "task_id": "click-secret-redaction",
@@ -125,7 +125,7 @@
           "killed": true
         }
       ],
-      "duration_sec": 100.84
+      "duration_sec": 81.42
     },
     {
       "task_id": "click-help-json-schema",
@@ -158,7 +158,7 @@
           "killed": true
         }
       ],
-      "duration_sec": 84.28
+      "duration_sec": 67.69
     },
     {
       "task_id": "click-dotenv-context",
@@ -191,7 +191,7 @@
           "killed": true
         }
       ],
-      "duration_sec": 57.25
+      "duration_sec": 48.0
     }
   ]
 }

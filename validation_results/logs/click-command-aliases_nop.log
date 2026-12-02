@@ -2,7 +2,7 @@
 ...............x........................................................ [ 43%]
 ........................................................................ [ 86%]
 ......................                                                   [100%]
-165 passed, 1 xfailed in 2.20s
+165 passed, 1 xfailed in 2.40s
 
 === FEATURE (0 passed, 6 failed) ===
 FFFFFF                                                                   [100%]
@@ -73,5 +73,5 @@ FAILED tests/test_feature_command_aliases.py::test_alias_collision_raises_value_
 FAILED tests/test_feature_command_aliases.py::test_help_formatting_shows_aliases_without_duplicate_list_commands
 FAILED tests/test_feature_command_aliases.py::test_token_normalize_func_works_with_aliases
 FAILED tests/test_feature_command_aliases.py::test_chained_group_supports_aliases
-6 failed in 1.24s
+6 failed in 1.29s
 

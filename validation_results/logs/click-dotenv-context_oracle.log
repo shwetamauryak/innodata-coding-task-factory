@@ -1,9 +1,9 @@
 === REGRESSION (77 passed, 0 failed) ===
 ........................................................................ [ 93%]
 .....                                                                    [100%]
-77 passed in 0.95s
+77 passed in 0.97s
 
 === FEATURE (4 passed, 0 failed) ===
 ....                                                                     [100%]
-4 passed in 0.18s
+4 passed in 0.17s
 

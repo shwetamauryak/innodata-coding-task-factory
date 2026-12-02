@@ -84,7 +84,7 @@ def _compute_reward(
 def _prepare_isolated_clone(profile: RepoProfile, dest_dir: Path) -> Path:
     repo = dest_dir / "click"
     subprocess.run(
-        ["git", "clone", "--quiet", "--no-hardlinks", profile.repo_path, str(repo)],
+        ["git", "clone", "--quiet", "--shared", profile.repo_path, str(repo)],
         check=True,
     )
     subprocess.run(
